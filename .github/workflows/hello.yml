@@ -1,4 +1,4 @@
-name: hello
+name: Hello
 
 on:
   push:
@@ -10,6 +10,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
       - uses: actions/checkout@v4
-      - run: echo "hello"
+
+      - run: echo "build started/
+                   build..."
+      - run: echo "build completed"
+      
+
       

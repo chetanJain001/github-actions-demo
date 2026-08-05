@@ -1,0 +1,31 @@
+name: Environment Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-dev:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: dev
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Print Repository Variables
+        run: |
+          echo "App Name: ${{ vars.APP_NAME }}"
+          echo "Location: ${{ vars.LOCATION }}"
+          echo "Owner: ${{ vars.OWNER }}"
+
+      - name: Print Environment Variables
+        run: |
+          echo "Resource Group: ${{ vars.RESOURCE_GROUP }}"
+          echo "AKS Cluster: ${{ vars.AKS_CLUSTER }}"
+          echo "Namespace: ${{ vars.NAMESPACE }}"
+
+      - name: Use Environment Secret
+        run: |
+          echo "Password exists: ${{ secrets.DEMO_PASSWORD != '' }}"
